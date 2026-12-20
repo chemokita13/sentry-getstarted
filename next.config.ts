@@ -19,8 +19,8 @@ const nextConfig: NextConfig = {
 };
 
 export default withSentryConfig(nextConfig, {
-  org: "example-org",
-  project: "example-project",
+  org: "chemasa",
+  project: "sentry-getstarted",
   // Only print logs for uploading source maps in CI
   silent: !process.env.CI,
 });
