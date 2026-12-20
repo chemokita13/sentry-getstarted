@@ -1,3 +1,4 @@
+import { CouponBug } from "./components/CouponBug";
 import { FailCheckoutButton } from "./components/FailCheckoutBtn";
 import { SlowCheckoutButton } from "./components/SlowCheckoutBtn";
 
@@ -14,6 +15,7 @@ export default function Home() {
       <section className="grid gap-6 md:grid-cols-2">
         <SlowCheckoutButton />
         <FailCheckoutButton />
+        <CouponBug />
       </section>
     </main>
   );

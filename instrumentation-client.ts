@@ -7,7 +7,12 @@ Sentry.init({
   tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
   integrations: [
     // enables Session Replay
-    Sentry.replayIntegration(),
+    Sentry.replayIntegration(
+      { // We are just on a simulation project, so we can capture everything. In production, you might want to capture less.
+        maskAllText: false,
+        blockAllMedia: false,
+      }
+    ),
     // enables the User Feedback Widget
     Sentry.feedbackIntegration({
       // Additional integration configuration goes in here
@@ -17,7 +22,7 @@ Sentry.init({
   // Capture replays for 10% of all sessions,
   // plus for 100% of sessions with an error
   // Requires Sentry.replayIntegration()
-  replaysSessionSampleRate: 0.1,
+  replaysSessionSampleRate: 1.0,
   replaysOnErrorSampleRate: 1.0,
 });
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
